@@ -19,5 +19,10 @@ const PREDICTION =
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
+// The harness accepts a single line of 1-180 chars. Fail loudly here
+// instead of writing an entry the grader would refuse.
+if (PREDICTION.length < 1 || PREDICTION.length > 180) {
+  throw new Error(`prediction must be 1-180 chars, got ${PREDICTION.length}`);
+}
 writeFileSync(join(outDir, "entry.txt"), PREDICTION, "utf8");
 console.log(PREDICTION);
